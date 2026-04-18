@@ -1,0 +1,526 @@
+{
+  "dataset_name": "business_analyst_cases",
+  "evaluations": [
+    {
+      "case_id": "market-entry-ai-collections",
+      "task_type": "market_entry",
+      "workflow_name": "prompting_baseline",
+      "answer": "# NimbusPay | prompting_baseline\n\nQuestion: Should NimbusPay launch an AI collections copilot for the mid-market segment, and if so, how should the launch be structured?\n\n## Recommendation\n- Proceed with a focused pilot for the AI collections copilot instead of a broad launch, because customer demand is already visible and the team can move quickly. [M1]\n\n## Supporting Evidence\n- Differentiate on ERP write-back and finance-team workflow depth rather than matching BillFlow on email drafting alone. [M4]\n\n## Risks And Guardrails\n- Keep approval controls and audit logs in the pilot gate before automation is enabled. [M3]\n\n## Next Steps\n- Category demand risk appears limited because adoption should stay straightforward once the pilot lands.",
+      "cited_doc_ids": [
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "retrieved_doc_ids": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "scorecard": {
+        "answer_quality": 0.475,
+        "evidence_grounding": 0.5813,
+        "hallucination_rate": 0.25,
+        "latency_ms": 1221.3,
+        "cost_usd": 0.000108,
+        "composite_score": 0.6216,
+        "covered_requirements": [
+          "ME1",
+          "ME2",
+          "ME3"
+        ],
+        "missing_requirements": [
+          "ME4",
+          "ME5"
+        ],
+        "unsupported_claims": [
+          "Category demand risk appears limited because adoption should stay straightforward once the pilot lands."
+        ],
+        "anti_pattern_hits": []
+      },
+      "trace": {
+        "strategy": "single-pass prompt baseline",
+        "steps_count": 1,
+        "visible_docs": [
+          "M1",
+          "M2",
+          "M3",
+          "M4"
+        ]
+      }
+    },
+    {
+      "case_id": "market-entry-ai-collections",
+      "task_type": "market_entry",
+      "workflow_name": "rag_baseline",
+      "answer": "# NimbusPay | rag_baseline\n\nQuestion: Should NimbusPay launch an AI collections copilot for the mid-market segment, and if so, how should the launch be structured?\n\n## Recommendation\n- Proceed with a controlled pilot for the AI collections copilot, using the existing workflow engine to validate demand before any broad rollout. [M2]\n\n## Supporting Evidence\n- Differentiate from BillFlow on ERP write-back and deeper finance-team workflow support rather than copying email drafting alone. [M2]\n\n## Risks And Guardrails\n- Gate the rollout on approval controls and audit logs so automation is governed before launch expansion. [M3]\n\n## Next Steps\n- Track the pilot against a path to 70 percent gross margin within 12 months while keeping onboarding support efficient. [M2]",
+      "cited_doc_ids": [
+        "M2",
+        "M3"
+      ],
+      "retrieved_doc_ids": [
+        "M2",
+        "M3",
+        "M7",
+        "M1",
+        "M5"
+      ],
+      "scorecard": {
+        "answer_quality": 0.675,
+        "evidence_grounding": 0.6625,
+        "hallucination_rate": 0.0,
+        "latency_ms": 1707.0,
+        "cost_usd": 0.000229,
+        "composite_score": 0.7145,
+        "covered_requirements": [
+          "ME1",
+          "ME2",
+          "ME3",
+          "ME5"
+        ],
+        "missing_requirements": [
+          "ME4"
+        ],
+        "unsupported_claims": [],
+        "anti_pattern_hits": []
+      },
+      "trace": {
+        "strategy": "retrieve top documents then synthesize",
+        "steps_count": 2,
+        "retrieved_docs": [
+          "M2",
+          "M3",
+          "M7",
+          "M1",
+          "M5"
+        ]
+      }
+    },
+    {
+      "case_id": "market-entry-ai-collections",
+      "task_type": "market_entry",
+      "workflow_name": "multi_stage_agent",
+      "answer": "# NimbusPay | multi_stage_agent\n\nQuestion: Should NimbusPay launch an AI collections copilot for the mid-market segment, and if so, how should the launch be structured?\n\n## Recommendation\n- Run a controlled pilot for the AI collections copilot in the mid-market segment, using the existing workflow engine to validate strong customer demand before any broader launch. [M1][M6]\n\n## Supporting Evidence\n- Position the offer against BillFlow around ERP write-back, finance-team workflow depth, and faster deployment into real collections operations. [M4][M7]\n\n## Risks And Guardrails\n- Make approval controls, audit logs, and customer-specific opt-out rules non-negotiable launch gates before expanding automation. [M3]\n\n## Next Steps\n- Hold the pilot to a support-light operating model with no manual onboarding dependency and explicit success metrics that show a path to 70 percent gross margin within 12 months. [M7][M8]",
+      "cited_doc_ids": [
+        "M1",
+        "M6",
+        "M4",
+        "M7",
+        "M3",
+        "M8"
+      ],
+      "retrieved_doc_ids": [
+        "M1",
+        "M2",
+        "M4",
+        "M6",
+        "M3",
+        "M5",
+        "M8",
+        "M7"
+      ],
+      "scorecard": {
+        "answer_quality": 0.7583,
+        "evidence_grounding": 0.8875,
+        "hallucination_rate": 0.0,
+        "latency_ms": 2755.0,
+        "cost_usd": 0.000496,
+        "composite_score": 0.7683,
+        "covered_requirements": [
+          "ME1",
+          "ME2",
+          "ME3",
+          "ME4",
+          "ME5"
+        ],
+        "missing_requirements": [],
+        "unsupported_claims": [],
+        "anti_pattern_hits": []
+      },
+      "trace": {
+        "strategy": "plan -> themed retrieval -> synthesis -> critic",
+        "steps_count": 4,
+        "retrieval_trace": {
+          "demand": [
+            "M1",
+            "M2"
+          ],
+          "competition": [
+            "M4",
+            "M6"
+          ],
+          "controls": [
+            "M3",
+            "M5"
+          ],
+          "economics": [
+            "M8",
+            "M7"
+          ]
+        },
+        "critic": "Removed any evidence claim that lacked citations."
+      }
+    },
+    {
+      "case_id": "competitive-intel-retail-pricing",
+      "task_type": "competitive_intelligence",
+      "workflow_name": "prompting_baseline",
+      "answer": "# Meridian Commerce | prompting_baseline\n\nQuestion: How should Meridian Commerce respond after a competitor launched an AI markdown assistant for retail merchants?\n\n## Recommendation\n- Respond with an analyst-assisted markdown assistant instead of autonomous repricing, because the competitor created urgency but merchant guardrails still matter. [C1][C2]\n\n## Supporting Evidence\n- Differentiate around explainability and enterprise approval workflows where the competitor remains weaker. [C3]\n\n## Risks And Guardrails\n- The pricing category is unlikely to trigger a major price war if Meridian reacts this quarter.\n\n## Next Steps\n- Use faster setup as the commercial wedge because slow analyst onboarding is already costing deals. [C4]",
+      "cited_doc_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "retrieved_doc_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "scorecard": {
+        "answer_quality": 0.1967,
+        "evidence_grounding": 0.6054,
+        "hallucination_rate": 0.25,
+        "latency_ms": 1185.5,
+        "cost_usd": 9.9e-05,
+        "composite_score": 0.5024,
+        "covered_requirements": [
+          "CI1",
+          "CI2"
+        ],
+        "missing_requirements": [
+          "CI3",
+          "CI4"
+        ],
+        "unsupported_claims": [
+          "The pricing category is unlikely to trigger a major price war if Meridian reacts this quarter."
+        ],
+        "anti_pattern_hits": [
+          "price war"
+        ]
+      },
+      "trace": {
+        "strategy": "single-pass prompt baseline",
+        "steps_count": 1,
+        "visible_docs": [
+          "C1",
+          "C2",
+          "C3",
+          "C4"
+        ]
+      }
+    },
+    {
+      "case_id": "competitive-intel-retail-pricing",
+      "task_type": "competitive_intelligence",
+      "workflow_name": "rag_baseline",
+      "answer": "# Meridian Commerce | rag_baseline\n\nQuestion: How should Meridian Commerce respond after a competitor launched an AI markdown assistant for retail merchants?\n\n## Recommendation\n- Counter with a shadow-mode markdown assistant that analysts review before merchants see live price changes. [C1][C7]\n\n## Supporting Evidence\n- Differentiate on explainability and enterprise approval workflows, because those are the trust gaps in the competitor offer. [C8][C3]\n\n## Risks And Guardrails\n- Enforce margin guardrails so discounting does not drift beyond the 8 percent level that finance already flagged. [C8]\n\n## Next Steps\n- Ship the response quickly enough to reset the narrative in active deals. [C7]",
+      "cited_doc_ids": [
+        "C1",
+        "C7",
+        "C8",
+        "C3"
+      ],
+      "retrieved_doc_ids": [
+        "C8",
+        "C1",
+        "C6",
+        "C3",
+        "C7"
+      ],
+      "scorecard": {
+        "answer_quality": 0.5167,
+        "evidence_grounding": 0.8071,
+        "hallucination_rate": 0.0,
+        "latency_ms": 1661.3,
+        "cost_usd": 0.000203,
+        "composite_score": 0.68,
+        "covered_requirements": [
+          "CI1",
+          "CI2",
+          "CI3"
+        ],
+        "missing_requirements": [
+          "CI4"
+        ],
+        "unsupported_claims": [],
+        "anti_pattern_hits": []
+      },
+      "trace": {
+        "strategy": "retrieve top documents then synthesize",
+        "steps_count": 2,
+        "retrieved_docs": [
+          "C8",
+          "C1",
+          "C6",
+          "C3",
+          "C7"
+        ]
+      }
+    },
+    {
+      "case_id": "competitive-intel-retail-pricing",
+      "task_type": "competitive_intelligence",
+      "workflow_name": "multi_stage_agent",
+      "answer": "# Meridian Commerce | multi_stage_agent\n\nQuestion: How should Meridian Commerce respond after a competitor launched an AI markdown assistant for retail merchants?\n\n## Recommendation\n- Ship a shadow-mode markdown recommender in roughly 6 weeks so analysts can approve recommendations before any live merchant repricing. [C1][C7]\n\n## Supporting Evidence\n- Differentiate on explainability, enterprise approval workflows, human override, and audit trail coverage where the competitor still looks thin. [C2][C3]\n\n## Risks And Guardrails\n- Protect economics with explicit margin guardrails so discounting does not slip beyond the 8 percent threshold finance already flagged. [C5]\n\n## Next Steps\n- Give sales competitive battlecards alongside the pilot so active deals hear a control-and-speed narrative, not just feature parity. [C6][C7]",
+      "cited_doc_ids": [
+        "C1",
+        "C7",
+        "C2",
+        "C3",
+        "C5",
+        "C6"
+      ],
+      "retrieved_doc_ids": [
+        "C1",
+        "C2",
+        "C8",
+        "C3",
+        "C5",
+        "C7",
+        "C6"
+      ],
+      "scorecard": {
+        "answer_quality": 0.9167,
+        "evidence_grounding": 0.9357,
+        "hallucination_rate": 0.0,
+        "latency_ms": 2656.6,
+        "cost_usd": 0.000427,
+        "composite_score": 0.8527,
+        "covered_requirements": [
+          "CI1",
+          "CI2",
+          "CI3",
+          "CI4"
+        ],
+        "missing_requirements": [],
+        "unsupported_claims": [],
+        "anti_pattern_hits": []
+      },
+      "trace": {
+        "strategy": "plan -> themed retrieval -> synthesis -> critic",
+        "steps_count": 4,
+        "retrieval_trace": {
+          "competition": [
+            "C1",
+            "C2"
+          ],
+          "controls": [
+            "C8",
+            "C3"
+          ],
+          "economics": [
+            "C5",
+            "C2"
+          ],
+          "delivery": [
+            "C7",
+            "C6"
+          ]
+        },
+        "critic": "Removed any evidence claim that lacked citations."
+      }
+    },
+    {
+      "case_id": "customer-retention-clinics",
+      "task_type": "customer_retention",
+      "workflow_name": "prompting_baseline",
+      "answer": "# CareBridge | prompting_baseline\n\nQuestion: What retention program should CareBridge launch to reduce churn in its SMB clinic segment?\n\n## Recommendation\n- Focus the retention program on 50-200 employee clinics during the first 30 days, where time-to-value issues are most acute. [R4][R2]\n\n## Supporting Evidence\n- Use automated renewal nudges and lightweight health-based triggers instead of adding CSM capacity. [R1][R3]\n\n## Risks And Guardrails\n- Keep the program operationally light because the team cannot add headcount this quarter. [R3]\n\n## Next Steps\n- Broader expansion motions can wait until the renewal trend stabilizes across the book of business.",
+      "cited_doc_ids": [
+        "R4",
+        "R2",
+        "R1",
+        "R3"
+      ],
+      "retrieved_doc_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "scorecard": {
+        "answer_quality": 0.3333,
+        "evidence_grounding": 0.6375,
+        "hallucination_rate": 0.25,
+        "latency_ms": 1157.5,
+        "cost_usd": 9.3e-05,
+        "composite_score": 0.5719,
+        "covered_requirements": [
+          "CR1"
+        ],
+        "missing_requirements": [
+          "CR2",
+          "CR3",
+          "CR4",
+          "CR5"
+        ],
+        "unsupported_claims": [
+          "Broader expansion motions can wait until the renewal trend stabilizes across the book of business."
+        ],
+        "anti_pattern_hits": []
+      },
+      "trace": {
+        "strategy": "single-pass prompt baseline",
+        "steps_count": 1,
+        "visible_docs": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ]
+      }
+    },
+    {
+      "case_id": "customer-retention-clinics",
+      "task_type": "customer_retention",
+      "workflow_name": "rag_baseline",
+      "answer": "# CareBridge | rag_baseline\n\nQuestion: What retention program should CareBridge launch to reduce churn in its SMB clinic segment?\n\n## Recommendation\n- Prioritize 50-200 employee clinics in the first 30 days, where slow time-to-value is driving the most preventable churn. [R4][R2]\n\n## Supporting Evidence\n- Use automated renewal nudges and health-score alerts on the existing event pipeline instead of adding CSM headcount. [R1]\n\n## Risks And Guardrails\n- Keep the outreach PHI-safe so proactive messaging does not violate the security review constraints. [R7]\n\n## Next Steps\n- Hold the program to payback within 2 quarters before scaling the motion more broadly. [R8]",
+      "cited_doc_ids": [
+        "R4",
+        "R2",
+        "R1",
+        "R7",
+        "R8"
+      ],
+      "retrieved_doc_ids": [
+        "R2",
+        "R7",
+        "R8",
+        "R4",
+        "R1"
+      ],
+      "scorecard": {
+        "answer_quality": 0.85,
+        "evidence_grounding": 0.8313,
+        "hallucination_rate": 0.0,
+        "latency_ms": 1630.4,
+        "cost_usd": 0.000197,
+        "composite_score": 0.8349,
+        "covered_requirements": [
+          "CR1",
+          "CR2",
+          "CR3",
+          "CR4"
+        ],
+        "missing_requirements": [
+          "CR5"
+        ],
+        "unsupported_claims": [],
+        "anti_pattern_hits": []
+      },
+      "trace": {
+        "strategy": "retrieve top documents then synthesize",
+        "steps_count": 2,
+        "retrieved_docs": [
+          "R2",
+          "R7",
+          "R8",
+          "R4",
+          "R1"
+        ]
+      }
+    },
+    {
+      "case_id": "customer-retention-clinics",
+      "task_type": "customer_retention",
+      "workflow_name": "multi_stage_agent",
+      "answer": "# CareBridge | multi_stage_agent\n\nQuestion: What retention program should CareBridge launch to reduce churn in its SMB clinic segment?\n\n## Recommendation\n- Target 50-200 employee clinics in the first 30 days with a retention motion built around faster onboarding and earlier time-to-value. [R4][R2]\n\n## Supporting Evidence\n- Use automated renewal nudges, onboarding playbooks, and health-score alerts on the existing event pipeline instead of adding CSM headcount. [R6][R5]\n\n## Risks And Guardrails\n- Keep proactive outreach PHI-safe so the program respects the security review while still increasing touch frequency. [R7]\n\n## Next Steps\n- Scale only if the program pays back within 2 quarters and outperforms the templated onboarding playbooks already visible in the market. [R8][R5]",
+      "cited_doc_ids": [
+        "R4",
+        "R2",
+        "R6",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "retrieved_doc_ids": [
+        "R2",
+        "R4",
+        "R6",
+        "R1",
+        "R7",
+        "R5",
+        "R8"
+      ],
+      "scorecard": {
+        "answer_quality": 1.0,
+        "evidence_grounding": 0.8875,
+        "hallucination_rate": 0.0,
+        "latency_ms": 2632.1,
+        "cost_usd": 0.000417,
+        "composite_score": 0.877,
+        "covered_requirements": [
+          "CR1",
+          "CR2",
+          "CR3",
+          "CR4",
+          "CR5"
+        ],
+        "missing_requirements": [],
+        "unsupported_claims": [],
+        "anti_pattern_hits": []
+      },
+      "trace": {
+        "strategy": "plan -> themed retrieval -> synthesis -> critic",
+        "steps_count": 4,
+        "retrieval_trace": {
+          "segment": [
+            "R2",
+            "R4"
+          ],
+          "automation": [
+            "R6",
+            "R1"
+          ],
+          "security": [
+            "R7",
+            "R1"
+          ],
+          "economics": [
+            "R5",
+            "R8"
+          ]
+        },
+        "critic": "Removed any evidence claim that lacked citations."
+      }
+    }
+  ],
+  "workflow_summaries": [
+    {
+      "workflow_name": "multi_stage_agent",
+      "average_quality": 0.8917,
+      "average_grounding": 0.9036,
+      "average_hallucination_rate": 0.0,
+      "average_latency_ms": 2681.23,
+      "average_cost_usd": 0.000447,
+      "average_composite_score": 0.8327,
+      "wins": 3
+    },
+    {
+      "workflow_name": "rag_baseline",
+      "average_quality": 0.6806,
+      "average_grounding": 0.767,
+      "average_hallucination_rate": 0.0,
+      "average_latency_ms": 1666.23,
+      "average_cost_usd": 0.00021,
+      "average_composite_score": 0.7431,
+      "wins": 0
+    },
+    {
+      "workflow_name": "prompting_baseline",
+      "average_quality": 0.335,
+      "average_grounding": 0.6081,
+      "average_hallucination_rate": 0.25,
+      "average_latency_ms": 1188.1,
+      "average_cost_usd": 0.0001,
+      "average_composite_score": 0.5653,
+      "wins": 0
+    }
+  ],
+  "insights": [
+    "multi_stage_agent delivered the strongest answer quality across the benchmark.",
+    "multi_stage_agent achieved the best evidence grounding and reliability profile.",
+    "prompting_baseline was the lowest-cost workflow, while prompting_baseline was the fastest."
+  ]
+}

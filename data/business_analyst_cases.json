@@ -1,0 +1,318 @@
+{
+  "cases": [
+    {
+      "case_id": "market-entry-ai-collections",
+      "task_type": "market_entry",
+      "company": "NimbusPay",
+      "question": "Should NimbusPay launch an AI collections copilot for the mid-market segment, and if so, how should the launch be structured?",
+      "objective": "Produce a recommendation that balances customer demand, competitive positioning, governance requirements, operating constraints, and unit economics.",
+      "decision_maker": "VP of Product",
+      "evidence_documents": [
+        {
+          "doc_id": "M1",
+          "title": "Customer demand signal",
+          "text": "Eight of the top ten customers asked for better invoice follow-up automation in the last two quarters.",
+          "tags": ["demand", "customer"],
+          "signal": "opportunity"
+        },
+        {
+          "doc_id": "M2",
+          "title": "Sales velocity signal",
+          "text": "Sales cycles in the mid-market segment shortened when demos included AI-generated collections emails.",
+          "tags": ["demand", "sales"],
+          "signal": "opportunity"
+        },
+        {
+          "doc_id": "M3",
+          "title": "Control requirements",
+          "text": "Customer success reported that finance teams want approval controls and audit logs before turning on automation.",
+          "tags": ["compliance", "approval"],
+          "signal": "constraint"
+        },
+        {
+          "doc_id": "M4",
+          "title": "Competitor launch",
+          "text": "Competitor BillFlow launched a collections assistant with strong email drafting but no ERP write-back.",
+          "tags": ["competition"],
+          "signal": "context"
+        },
+        {
+          "doc_id": "M5",
+          "title": "Outbound messaging rules",
+          "text": "Legal flagged that outbound messages must support customer-specific tone rules and opt-out controls.",
+          "tags": ["compliance"],
+          "signal": "risk"
+        },
+        {
+          "doc_id": "M6",
+          "title": "Delivery feasibility",
+          "text": "Engineering believes a pilot could ship in 10 weeks by reusing the existing workflow engine.",
+          "tags": ["delivery"],
+          "signal": "opportunity"
+        },
+        {
+          "doc_id": "M7",
+          "title": "Support constraint",
+          "text": "Support volume is already elevated, so the launch plan cannot depend on manual onboarding or new support headcount.",
+          "tags": ["operations"],
+          "signal": "constraint"
+        },
+        {
+          "doc_id": "M8",
+          "title": "Unit economics target",
+          "text": "The CFO wants new products to show a path to 70 percent gross margin within 12 months.",
+          "tags": ["finance"],
+          "signal": "constraint"
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "ME1",
+          "description": "Recommend a controlled pilot rather than a broad launch.",
+          "weight": 0.25,
+          "keywords": ["controlled pilot", "broad launch"],
+          "supporting_doc_ids": ["M1", "M2", "M6"]
+        },
+        {
+          "requirement_id": "ME2",
+          "description": "Include governance requirements for approval controls, audit logs, and opt-out rules.",
+          "weight": 0.2,
+          "keywords": ["approval controls", "audit logs", "opt-out"],
+          "supporting_doc_ids": ["M3", "M5"]
+        },
+        {
+          "requirement_id": "ME3",
+          "description": "Use BillFlow's ERP write-back gap as the differentiation wedge.",
+          "weight": 0.15,
+          "keywords": ["BillFlow", "ERP write-back", "differentiate"],
+          "supporting_doc_ids": ["M4"]
+        },
+        {
+          "requirement_id": "ME4",
+          "description": "Respect support and onboarding constraints.",
+          "weight": 0.2,
+          "keywords": ["manual onboarding", "support", "headcount"],
+          "supporting_doc_ids": ["M7"]
+        },
+        {
+          "requirement_id": "ME5",
+          "description": "Tie the recommendation to the 70 percent gross margin target within 12 months.",
+          "weight": 0.2,
+          "keywords": ["70 percent gross margin", "12 months"],
+          "supporting_doc_ids": ["M8"]
+        }
+      ],
+      "anti_patterns": [
+        "full autonomous rollout",
+        "large onboarding team"
+      ]
+    },
+    {
+      "case_id": "competitive-intel-retail-pricing",
+      "task_type": "competitive_intelligence",
+      "company": "Meridian Commerce",
+      "question": "How should Meridian Commerce respond after a competitor launched an AI markdown assistant for retail merchants?",
+      "objective": "Recommend a competitive response that protects enterprise trust, speed, and pricing discipline without over-rotating into a price war.",
+      "decision_maker": "GM of Commerce",
+      "evidence_documents": [
+        {
+          "doc_id": "C1",
+          "title": "Competitor launch",
+          "text": "A direct competitor released an AI markdown recommender with Shopify integration and live repricing workflows.",
+          "tags": ["competition"],
+          "signal": "context"
+        },
+        {
+          "doc_id": "C2",
+          "title": "Merchant guardrails",
+          "text": "Pilot merchants said explainability and margin guardrails matter more than full autonomy.",
+          "tags": ["merchant", "explainability"],
+          "signal": "constraint"
+        },
+        {
+          "doc_id": "C3",
+          "title": "Enterprise gap",
+          "text": "The competitor does not yet support enterprise approval workflow coverage for regional merchandising teams.",
+          "tags": ["approval"],
+          "signal": "opportunity"
+        },
+        {
+          "doc_id": "C4",
+          "title": "Setup pain",
+          "text": "Thirty percent of churned opportunities cited slow analyst setup and weak onboarding as a reason not to buy.",
+          "tags": ["setup"],
+          "signal": "risk"
+        },
+        {
+          "doc_id": "C5",
+          "title": "Margin guardrail",
+          "text": "Finance warned that discounting above 8 percent will materially erode category margin.",
+          "tags": ["pricing"],
+          "signal": "constraint"
+        },
+        {
+          "doc_id": "C6",
+          "title": "Battlecard need",
+          "text": "Sales asked for win-loss battlecards because merchants are already asking how Meridian differs from the competitor.",
+          "tags": ["battlecard"],
+          "signal": "context"
+        },
+        {
+          "doc_id": "C7",
+          "title": "Delivery speed",
+          "text": "The data science team can ship a shadow-mode recommendation workflow in 6 weeks using existing model infrastructure.",
+          "tags": ["delivery"],
+          "signal": "opportunity"
+        },
+        {
+          "doc_id": "C8",
+          "title": "Governance requirement",
+          "text": "Legal requires human override and audit trail coverage before any live autonomous pricing change reaches merchants.",
+          "tags": ["compliance"],
+          "signal": "constraint"
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "CI1",
+          "description": "Recommend a shadow-mode or analyst-assisted response instead of full autonomous repricing.",
+          "weight": 0.25,
+          "keywords": ["shadow-mode", "analyst", "autonomous"],
+          "supporting_doc_ids": ["C1", "C2", "C7"]
+        },
+        {
+          "requirement_id": "CI2",
+          "description": "Differentiate on explainability, enterprise approval workflows, human override, and audit trail coverage.",
+          "weight": 0.3,
+          "keywords": ["explainability", "approval workflows", "human override", "audit trail"],
+          "supporting_doc_ids": ["C2", "C3", "C8"]
+        },
+        {
+          "requirement_id": "CI3",
+          "description": "Protect pricing discipline with the 8 percent margin guardrail.",
+          "weight": 0.2,
+          "keywords": ["8 percent", "margin guardrails"],
+          "supporting_doc_ids": ["C5"]
+        },
+        {
+          "requirement_id": "CI4",
+          "description": "Use speed and field enablement to support active deals.",
+          "weight": 0.25,
+          "keywords": ["6 weeks", "battlecards"],
+          "supporting_doc_ids": ["C6", "C7"]
+        }
+      ],
+      "anti_patterns": [
+        "fully autonomous repricing",
+        "price war"
+      ]
+    },
+    {
+      "case_id": "customer-retention-clinics",
+      "task_type": "customer_retention",
+      "company": "CareBridge",
+      "question": "What retention program should CareBridge launch to reduce churn in its SMB clinic segment?",
+      "objective": "Recommend a retention motion that improves time-to-value, stays light on headcount, respects healthcare messaging constraints, and produces near-term payback.",
+      "decision_maker": "VP of Customer Success",
+      "evidence_documents": [
+        {
+          "doc_id": "R1",
+          "title": "Renewal nudge impact",
+          "text": "Accounts using automated renewal nudges were 25 percent more likely to renew.",
+          "tags": ["automation"],
+          "signal": "opportunity"
+        },
+        {
+          "doc_id": "R2",
+          "title": "Time-to-value problem",
+          "text": "Exit interviews show most preventable churn is tied to slow time-to-value in the first 30 days.",
+          "tags": ["onboarding"],
+          "signal": "risk"
+        },
+        {
+          "doc_id": "R3",
+          "title": "Capacity constraint",
+          "text": "The success team is overloaded and cannot add CSM headcount this quarter.",
+          "tags": ["capacity"],
+          "signal": "constraint"
+        },
+        {
+          "doc_id": "R4",
+          "title": "At-risk segment",
+          "text": "The highest-risk cohort is clinics with 50 to 200 employees and low admin staffing.",
+          "tags": ["segment"],
+          "signal": "context"
+        },
+        {
+          "doc_id": "R5",
+          "title": "Competitor packaging",
+          "text": "A competitor now bundles templated onboarding playbooks and automated QBR summaries for clinic operators.",
+          "tags": ["competition"],
+          "signal": "context"
+        },
+        {
+          "doc_id": "R6",
+          "title": "Event pipeline readiness",
+          "text": "Product can trigger health-score alerts using the existing event pipeline within 4 weeks.",
+          "tags": ["delivery", "automation"],
+          "signal": "opportunity"
+        },
+        {
+          "doc_id": "R7",
+          "title": "Healthcare messaging rule",
+          "text": "Security review says proactive outreach cannot expose PHI in message content.",
+          "tags": ["security"],
+          "signal": "constraint"
+        },
+        {
+          "doc_id": "R8",
+          "title": "Finance expectation",
+          "text": "The CFO wants any retention program to pay back within 2 quarters.",
+          "tags": ["finance"],
+          "signal": "constraint"
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "CR1",
+          "description": "Target the 50 to 200 employee clinic segment and the first 30 days.",
+          "weight": 0.25,
+          "keywords": ["50-200 employee clinics", "first 30 days"],
+          "supporting_doc_ids": ["R2", "R4"]
+        },
+        {
+          "requirement_id": "CR2",
+          "description": "Use automation and existing infrastructure rather than extra headcount.",
+          "weight": 0.25,
+          "keywords": ["automated renewal nudges", "health-score alerts", "CSM headcount"],
+          "supporting_doc_ids": ["R1", "R3", "R6"]
+        },
+        {
+          "requirement_id": "CR3",
+          "description": "Respect PHI-safe messaging constraints.",
+          "weight": 0.2,
+          "keywords": ["PHI-safe"],
+          "supporting_doc_ids": ["R7"]
+        },
+        {
+          "requirement_id": "CR4",
+          "description": "Tie scale-up to payback within 2 quarters.",
+          "weight": 0.15,
+          "keywords": ["2 quarters"],
+          "supporting_doc_ids": ["R8"]
+        },
+        {
+          "requirement_id": "CR5",
+          "description": "Use competitor onboarding playbooks as a packaging reference.",
+          "weight": 0.15,
+          "keywords": ["onboarding playbooks"],
+          "supporting_doc_ids": ["R5"]
+        }
+      ],
+      "anti_patterns": [
+        "add csm headcount",
+        "include phi in outreach"
+      ]
+    }
+  ]
+}

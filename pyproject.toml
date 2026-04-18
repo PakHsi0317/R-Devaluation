@@ -1,0 +1,8 @@
+[project]
+name = "llm-business-analyst-eval-lab"
+version = "0.1.0"
+description = "Offline evaluation lab for LLM and agent workflows on business analysis tasks."
+requires-python = ">=3.11"
+
+[project.scripts]
+ba-eval-lab = "ba_eval_lab.cli:main"
